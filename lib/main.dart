@@ -1,6 +1,6 @@
-
 import 'package:material_ui/material_ui.dart';
-import 'screens/home_screen.dart';
+
+import 'screens/main_screen.dart';
 
 void main() {
   runApp(const MealMate());
@@ -16,14 +16,12 @@ class MealMate extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF24543D),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF24543D)),
         scaffoldBackgroundColor: const Color(0xFFFAF7EF),
         useMaterial3: true,
       ),
 
-      home: const HomeScreen(),
+      home: const MainScreen(),
     );
   }
 }
