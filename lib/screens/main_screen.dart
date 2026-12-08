@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../services/meal_api.dart';
 import 'home_screen.dart';
 import 'search_screen.dart';
 import 'favourite_screen.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final MealApi api;
+
+  const MainScreen({super.key, this.api = const MealApi()});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -13,10 +17,10 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    SearchScreen(),
-    FavoritesScreen(),
+  late final List<Widget> _screens = [
+    HomeScreen(api: widget.api),
+    const SearchScreen(),
+    const FavoritesScreen(),
   ];
 
   final List<String> _titles = const ['MealMate', 'Search', 'Favorites'];

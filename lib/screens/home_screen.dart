@@ -1,138 +1,138 @@
 import 'package:material_ui/material_ui.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+import '../models/category.dart';
+import '../services/meal_api.dart';
+import '../widgets/category_card.dart';
+
+class HomeScreen extends StatefulWidget {
+  final MealApi api;
+
+  const HomeScreen({super.key, this.api = const MealApi()});
 
   @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(20),
+  State<HomeScreen> createState() => _HomeScreenState();
+}
 
-      children: [
-        const Text(
-          'What shall we cook?',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF24543D),
-          ),
-        ),
+class _HomeScreenState extends State<HomeScreen> {
+  List<Category> _categories = [];
 
-        const SizedBox(height: 8),
+  bool _isLoading = true;
+  String? _errorMessage;
 
-        const Text(
-          'Discover delicious recipes from around the world.',
-          style: TextStyle(fontSize: 16, color: Colors.grey),
-        ),
+  @override
+  void initState() {
+    super.initState();
+    _loadCategories();
+  }
 
-        const SizedBox(height: 24),
+  Future<void> _loadCategories() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
 
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: const Color(0xFFE2EBDD),
-            borderRadius: BorderRadius.circular(20),
-          ),
+    try {
+      final categories = await widget.api.fetchCategories();
 
-          child: const Row(
+      if (!mounted) return;
+
+      setState(() {
+        _categories = categories;
+        _isLoading = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _errorMessage =
+            'Unable to load categories. '
+            'Please check your internet connection.';
+
+        _isLoading = false;
+      });
+    }
+  }
+
+  Widget _buildContent() {
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_errorMessage != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.restaurant_menu, size: 48, color: Color(0xFF24543D)),
-
-              SizedBox(width: 16),
-
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Find your next meal',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 6),
-                    Text('Explore something delicious today.'),
-                  ],
-                ),
+              const Icon(Icons.wifi_off, size: 64),
+              const SizedBox(height: 16),
+              Text(_errorMessage!, textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: _loadCategories,
+                child: const Text('Retry'),
               ),
             ],
           ),
         ),
+      );
+    }
 
-        const SizedBox(height: 24),
+    if (_categories.isEmpty) {
+      return const Center(child: Text('No categories available.'));
+    }
 
-        const Text(
-          'Categories',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
+    return GridView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: _categories.length,
 
-        const SizedBox(height: 12),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 1.15,
+      ),
 
-        const Row(
-          children: [
-            Expanded(
-              child: CategoryCard(name: 'Chicken', icon: Icons.restaurant),
-            ),
-
-            SizedBox(width: 12),
-
-            Expanded(
-              child: CategoryCard(name: 'Seafood', icon: Icons.set_meal),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 12),
-
-        const Row(
-          children: [
-            Expanded(
-              child: CategoryCard(name: 'Vegetarian', icon: Icons.eco),
-            ),
-
-            SizedBox(width: 12),
-
-            Expanded(
-              child: CategoryCard(name: 'Dessert', icon: Icons.cake),
-            ),
-          ],
-        ),
-      ],
+      itemBuilder: (context, index) {
+        return CategoryCard(category: _categories[index]);
+      },
     );
   }
-}
-
-class CategoryCard extends StatelessWidget {
-  final String name;
-  final IconData icon;
-
-  const CategoryCard({super.key, required this.name, required this.icon});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Colors.white,
-      elevation: 1,
-
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-
-        child: Column(
-          children: [
-            Icon(icon, size: 42, color: const Color(0xFF24543D)),
-
-            const SizedBox(height: 12),
-
-            Text(
-              name,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-          ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'What shall we cook?',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF24543D),
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Discover delicious recipes from around the world.',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+              SizedBox(height: 24),
+              Text(
+                'Categories',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
         ),
-      ),
+        Expanded(child: _buildContent()),
+      ],
     );
   }
 }
