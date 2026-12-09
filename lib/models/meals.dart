@@ -1,4 +1,3 @@
-
 class Meal {
   final String id;
   final String name;
@@ -24,11 +23,9 @@ class Meal {
     final ingredients = <String>[];
 
     for (int i = 1; i <= 20; i++) {
-      final ingredient =
-          json['strIngredient$i']?.toString().trim() ?? '';
+      final ingredient = json['strIngredient$i']?.toString().trim() ?? '';
 
-      final measure =
-          json['strMeasure$i']?.toString().trim() ?? '';
+      final measure = json['strMeasure$i']?.toString().trim() ?? '';
 
       if (ingredient.isNotEmpty) {
         ingredients.add('$measure $ingredient'.trim());
@@ -41,8 +38,7 @@ class Meal {
       imageUrl: json['strMealThumb']?.toString() ?? '',
       category: json['strCategory']?.toString() ?? '',
       area: json['strArea']?.toString() ?? '',
-      instructions:
-          json['strInstructions']?.toString() ?? '',
+      instructions: json['strInstructions']?.toString() ?? '',
       ingredients: ingredients,
       youtubeUrl: json['strYoutube']?.toString() ?? '',
     );

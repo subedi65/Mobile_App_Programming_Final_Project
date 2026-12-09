@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/category.dart';
 import '../services/meal_api.dart';
 import '../widgets/category_card.dart';
+import 'meal_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final MealApi api;
@@ -95,7 +96,23 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       itemBuilder: (context, index) {
-        return CategoryCard(category: _categories[index]);
+        final category = _categories[index];
+
+        return InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => MealListScreen(
+                  categoryName: category.name,
+                  api: widget.api,
+                ),
+              ),
+            );
+          },
+          child: CategoryCard(category: category),
+        );
       },
     );
   }
