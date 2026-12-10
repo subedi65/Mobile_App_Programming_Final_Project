@@ -4,6 +4,7 @@ import '../services/meal_api.dart';
 import 'home_screen.dart';
 import 'search_screen.dart';
 import 'favourite_screen.dart';
+import "about_screen.dart";
 
 class MainScreen extends StatefulWidget {
   final MealApi api;
