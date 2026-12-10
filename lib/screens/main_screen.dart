@@ -17,12 +17,6 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
-  late final List<Widget> _screens = [
-    HomeScreen(api: widget.api),
-    const SearchScreen(),
-    const FavoritesScreen(),
-  ];
-
   final List<String> _titles = const ['MealMate', 'Search', 'Favorites'];
 
   void _changeTab(int index) {
@@ -40,7 +34,17 @@ class _MainScreenState extends State<MainScreen> {
         foregroundColor: Colors.white,
       ),
 
-      body: IndexedStack(index: _selectedIndex, children: _screens),
+      body: IndexedStack(
+        index: _selectedIndex,
+
+        children: [
+          HomeScreen(api: widget.api),
+
+          SearchScreen(api: widget.api),
+
+          FavoritesScreen(api: widget.api, active: _selectedIndex == 2),
+        ],
+      ),
 
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,

@@ -41,6 +41,15 @@ class MealApi {
         .toList();
   }
 
+  Future<List<Meal>> searchMeals(String query) async {
+    final uri = Uri.parse('$baseUrl/search.php')
+        .replace(queryParameters: {'s': query});
+
+    final data = await _getJson(uri);
+
+    return _parseMeals(data);
+  }
+
   // Fetch meals belonging to a category.
   Future<List<Meal>> fetchMealsByCategory(String category) async {
     final uri = Uri.parse('$baseUrl/filter.php')

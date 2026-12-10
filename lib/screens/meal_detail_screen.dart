@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/favorites_storage.dart';
+
 import '../models/meals.dart';
 import '../services/meal_api.dart';
 
@@ -19,18 +21,89 @@ class MealDetailScreen extends StatefulWidget {
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
   late Future<Meal> _mealFuture;
+  final FavoritesStorage _storage = const FavoritesStorage();
 
+  bool _isFavorite = false;
+  bool _favoriteBusy = true;
+  bool _favoriteError = false;
+
+  @override
   @override
   void initState() {
     super.initState();
 
     _mealFuture = widget.api.fetchMealDetails(widget.mealId);
+
+    _loadFavoriteStatus();
   }
 
   void _retry() {
     setState(() {
       _mealFuture = widget.api.fetchMealDetails(widget.mealId);
     });
+  }
+
+  Future<void> _loadFavoriteStatus() async {
+    setState(() {
+      _favoriteBusy = true;
+      _favoriteError = false;
+    });
+
+    try {
+      final saved = await _storage.isFavorite(widget.mealId);
+
+      if (!mounted) return;
+
+      setState(() {
+        _isFavorite = saved;
+        _favoriteBusy = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _favoriteBusy = false;
+        _favoriteError = true;
+      });
+    }
+  }
+
+  Future<void> _toggleFavorite(Meal meal) async {
+    setState(() {
+      _favoriteBusy = true;
+      _favoriteError = false;
+    });
+
+    try {
+      final saved = await _storage.toggleFavorite(meal);
+
+      if (!mounted) return;
+
+      setState(() {
+        _isFavorite = saved;
+        _favoriteBusy = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            saved ? 'Added to favorites' : 'Removed from favorites',
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _favoriteBusy = false;
+        _favoriteError = true;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unable to update favorites.')),
+      );
+    }
   }
 
   Widget _buildRecipe(Meal meal) {
@@ -65,6 +138,36 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
             fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Color(0xFF24543D),
+          ),
+        ),
+
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: _favoriteBusy
+                ? null
+                : _favoriteError
+                ? _loadFavoriteStatus
+                : () => _toggleFavorite(meal),
+
+            icon: Icon(
+              _favoriteError
+                  ? Icons.refresh
+                  : _isFavorite
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+              color: _isFavorite ? Colors.red : null,
+            ),
+
+            label: Text(
+              _favoriteBusy
+                  ? 'Updating favorites...'
+                  : _favoriteError
+                  ? 'Favorites unavailable. Retry'
+                  : _isFavorite
+                  ? 'Remove from favorites'
+                  : 'Save to favorites',
+            ),
           ),
         ),
 
