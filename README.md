@@ -40,7 +40,7 @@ saving favorite recipes on the device.
 - shared_preferences
 ## Flutter Version
 
-Flutter 3.50.0
+Flutter 3.50.0 • channel stable • https://github.com/flutter/flutter.git
 ## Installation and Running
 
 1. Clone this repository.
