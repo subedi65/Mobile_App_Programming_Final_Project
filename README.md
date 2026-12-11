@@ -38,8 +38,6 @@ saving favorite recipes on the device.
 - TheMealDB REST API
 - HTTP
 - shared_preferences
-- url_launcher
-
 ## Flutter Version
 
 Flutter 3.50.0
@@ -68,7 +66,7 @@ Internet access is required for retrieving live recipes.
 ### Home and Recipe Details
 
 <img src="screenshots/home.png" width="250">
-<img src="screenshots/recipe.png" width="250">
+<img src="screenshots/receipe.png" width="250">
 
 ### Search and Favorites
 

@@ -109,11 +109,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          Icons.favorite_border,
-                          size: 80,
-                          color: Color(0xFF24543D),
-                        ),
+                        Icon(Icons.favorite_border, size: 80),
                         SizedBox(height: 16),
                         Text(
                           'No favorites yet',

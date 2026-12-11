@@ -132,7 +132,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF24543D),
                 ),
               ),
               SizedBox(height: 8),

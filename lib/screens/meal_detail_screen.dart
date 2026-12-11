@@ -137,7 +137,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF24543D),
           ),
         ),
 
@@ -212,11 +211,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.check_circle_outline,
-                  color: Color(0xFF24543D),
-                  size: 20,
-                ),
+                const Icon(Icons.check_circle_outline, size: 20),
 
                 const SizedBox(width: 10),
 
