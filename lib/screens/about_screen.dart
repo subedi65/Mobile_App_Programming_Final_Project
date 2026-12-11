@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -8,33 +7,17 @@ class AboutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-  title: Text(_titles[_selectedIndex]),
-  backgroundColor: const Color(0xFF24543D),
-  foregroundColor: Colors.white,
-
-  actions: [
-    IconButton(
-      tooltip: 'About MealMate',
-      icon: const Icon(Icons.info_outline),
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const AboutScreen(),
-          ),
-        );
-      },
-    ),
-  ],
-),
-
+        title: const Text('About MealMate'),
+        backgroundColor: const Color(0xFF24543D),
+        foregroundColor: Colors.white,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
           Center(
             child: ClipOval(
               child: Image.asset(
-                'assets/profile.jpg',
+                'assets/profile1.jpg',
                 width: 130,
                 height: 130,
                 fit: BoxFit.cover,

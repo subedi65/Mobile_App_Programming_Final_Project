@@ -8,8 +8,13 @@ import "about_screen.dart";
 
 class MainScreen extends StatefulWidget {
   final MealApi api;
+  final VoidCallback? onToggleTheme;
 
-  const MainScreen({super.key, this.api = const MealApi()});
+const MainScreen({
+  super.key,
+  this.api=const MealApi(),
+  this.onToggleTheme,
+});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -30,10 +35,36 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[_selectedIndex]),
-        backgroundColor: const Color(0xFF24543D),
-        foregroundColor: Colors.white,
-      ),
+  title: Text(_titles[_selectedIndex]),
+  backgroundColor: const Color(0xFF24543D),
+  foregroundColor: Colors.white,
+
+  actions: [
+          if (widget.onToggleTheme != null)
+            IconButton(
+              tooltip: 'Change Theme',
+              onPressed: widget.onToggleTheme,
+              icon: Icon(
+                Theme.of(context).brightness == Brightness.dark
+                    ? Icons.light_mode
+                    : Icons.dark_mode,
+              ),
+            ),
+    IconButton(
+      tooltip: 'About MealMate',
+      icon: const Icon(Icons.info_outline),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const AboutScreen(),
+          ),
+        );
+      },
+    ),
+  ]
+
+),
 
       body: IndexedStack(
         index: _selectedIndex,
